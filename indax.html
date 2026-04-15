@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qs AI Voice Assistant</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f1b3a,#1e3c72);
+    color: white;
+    text-align: center;
+}
+
+.mic {
+    width: 160px;
+    height: 160px;
+    background: #00ff9d;
+    border-radius: 50%;
+    line-height: 160px;
+    font-size: 60px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+
+.listening {
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Qs AI 🎤</h1>
+<p id="status">Mic dabao aur bolo...</p>
+
+<div id="mic" class="mic">🎤</div>
+
+<script>
+let recognition;
+let mic = document.getElementById("mic");
+let status = document.getElementById("status");
+
+if ('webkitSpeechRecognition' in window) {
+    recognition = new webkitSpeechRecognition();
+    recognition.lang = 'ur-PK';
+
+    recognition.onstart = () => {
+        mic.classList.add("listening");
+        status.innerText = "Sun raha hoon...";
+    };
+
+    recognition.onend = () => {
+        mic.classList.remove("listening");
+    };
+
+    recognition.onresult = function(e) {
+        let text = e.results[0][0].transcript;
+        status.innerText = "Tum: " + text;
+
+        let reply = "Samajh gaya Qadeer bhai!";
+
+        if (text.toLowerCase().includes("hello")) {
+            reply = "Assalamualaikum Qadeer bhai!";
+        }
+
+        let speech = new SpeechSynthesisUtterance(reply);
+        speech.lang = "ur-PK";
+        speechSynthesis.speak(speech);
+
+        setTimeout(()=>{
+            status.innerText = reply;
+        },1000);
+    };
+}
+
+mic.onclick = () => recognition.start();
+</script>
+
+</body>
+</html>
